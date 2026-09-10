@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Sounds! 🐾</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="animal-sounds.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-green-400 via-emerald-400 to-teal-300 text-white font-[Fredoka] p-4">
+
+    <header class="max-w-4xl mx-auto flex items-center justify-between mb-2">
+        <a href="games.html" class="bg-white/40 hover:bg-white/60 px-4 py-2 rounded-full font-bold transition text-green-800">&larr; Games</a>
+        <h1 class="text-3xl font-extrabold drop-shadow">🐾 Animal Sounds</h1>
+        <span class="w-24"></span>
+    </header>
+
+    <p class="max-w-4xl mx-auto text-center text-lg font-bold text-white/90 mb-4">Pick a group, then tap an animal to see its real photo and hear its real sound!</p>
+
+    <!-- Category tabs -->
+    <nav class="max-w-4xl mx-auto flex flex-wrap justify-center gap-3 mb-6">
+        <button class="cat-tab active" data-cat="wild">🌲 Wild Animals</button>
+        <button class="cat-tab" data-cat="domestic">🏠 Domestic Animals</button>
+        <button class="cat-tab" data-cat="birds">🕊️ Birds</button>
+    </nav>
+
+    <!-- Animal grid -->
+    <main id="grid" class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"></main>
+
+    <!-- Big animal display -->
+    <section class="max-w-4xl mx-auto mt-8 rounded-3xl bg-white/40 border-4 border-white/50 p-6 text-center">
+        <div id="big-image" class="w-40 h-40 mx-auto rounded-3xl overflow-hidden bg-white/40 flex items-center justify-center text-8xl"></div>
+        <div id="big-name" class="text-4xl font-extrabold mt-3">Tap an animal!</div>
+        <div id="big-status" class="text-2xl text-white/90 mt-1 h-8"></div>
+    </section>
+
+    <script src="animal-sounds.js"></script>
+</body>
+</html>

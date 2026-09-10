@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Web Development — 6-Week Intensive · Prepared for Prajwal Karki</title>
+<meta name="description" content="A zero-to-modern-frontend intensive course: HTML, CSS, JavaScript, TypeScript, React, testing, accessibility, performance and deployment. Syllabus, lesson notes, projects and assessments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#FAFAFE;
+    --paper-2:#F1F2FC;
+    --white:#FFFFFF;
+    --ink:#181832;
+    --ink-soft:#2C2C4A;
+    --muted:#5C5C77;
+    --faint:#8A8AA3;
+    --indigo:#4F46E5;
+    --indigo-700:#4338CA;
+    --indigo-deep:#312E81;
+    --wash:#EEF0FE;
+    --wash-2:#E4E7FB;
+    --amber:#F59E0B;
+    --amber-soft:#FEF3D6;
+    --green:#12A150;
+    --line:#E3E4F2;
+    --line-soft:#EDEEF8;
+    --shadow:0 1px 2px rgba(24,24,50,.04), 0 8px 30px rgba(49,46,129,.06);
+    --shadow-lg:0 12px 40px rgba(49,46,129,.12);
+    --radius:16px;
+    --radius-sm:10px;
+    --maxw:1180px;
+    --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --display:"Space Grotesk", var(--sans);
+    --mono:"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:76px;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--indigo-700); text-underline-offset:3px; text-decoration-thickness:1px;}
+  a:hover{color:var(--indigo-deep);}
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; line-height:1.12; letter-spacing:-.02em; color:var(--ink); margin:0;}
+  p{margin:0 0 1rem;}
+  ::selection{background:var(--wash-2); color:var(--indigo-deep);}
+  :focus-visible{outline:2.5px solid var(--indigo); outline-offset:3px; border-radius:4px;}
+
+  .mono{font-family:var(--mono);}
+  .eyebrow{
+    font-family:var(--mono); font-size:.72rem; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--indigo-700);
+    display:inline-flex; align-items:center; gap:.5rem; margin:0 0 1rem;
+  }
+  .eyebrow::before{content:""; width:22px; height:1.5px; background:var(--indigo); display:inline-block;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(250,250,254,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--maxw); margin:0 auto; padding:.7rem clamp(1rem,4vw,2rem);
+    display:flex; align-items:center; gap:1rem; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:.6rem; font-family:var(--display); font-weight:600; letter-spacing:-.01em; font-size:.98rem;}
+  .brand .glyph{
+    font-family:var(--mono); color:var(--indigo); background:var(--wash);
+    border:1px solid var(--wash-2); border-radius:8px; padding:.15rem .4rem; font-size:.82rem; font-weight:600;
+  }
+  .brand small{color:var(--faint); font-family:var(--mono); font-weight:400; font-size:.72rem; letter-spacing:.04em;}
+  .progress-wrap{display:flex; align-items:center; gap:.7rem; min-width:0;}
+  .progress-track{width:clamp(90px,18vw,190px); height:8px; background:var(--wash-2); border-radius:99px; overflow:hidden;}
+  .progress-bar{height:100%; width:0%; background:linear-gradient(90deg, var(--indigo), var(--amber)); border-radius:99px; transition:width .5s cubic-bezier(.22,1,.36,1);}
+  .progress-num{font-family:var(--mono); font-size:.8rem; font-weight:600; color:var(--indigo-deep); white-space:nowrap;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 480px at 88% -8%, rgba(79,70,229,.14), transparent 60%),
+      radial-gradient(760px 420px at 6% 12%, rgba(245,158,11,.10), transparent 55%),
+      linear-gradient(180deg, var(--white), var(--paper));
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid-bg{
+    position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 78%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 78%);
+  }
+  .hero-inner{position:relative; max-width:var(--maxw); margin:0 auto; padding:clamp(3rem,7vw,5.5rem) clamp(1rem,4vw,2rem) clamp(2.4rem,5vw,3.6rem);}
+  .hero h1{font-size:clamp(2.5rem,6.4vw,4.35rem); font-weight:700; max-width:16ch;}
+  .hero h1 .accent{color:var(--indigo);}
+  .hero .lead{font-size:clamp(1.05rem,2vw,1.28rem); color:var(--ink-soft); max-width:60ch; margin-top:1.3rem;}
+  .prepared{
+    margin-top:1.6rem; display:inline-flex; align-items:center; gap:.6rem;
+    font-family:var(--mono); font-size:.8rem; color:var(--muted);
+    background:var(--white); border:1px solid var(--line); border-radius:99px; padding:.4rem .9rem; box-shadow:var(--shadow);
+  }
+  .prepared b{color:var(--indigo-deep); font-weight:600;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:2rem;}
+  .chip{
+    display:inline-flex; flex-direction:column; gap:.05rem;
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm);
+    padding:.6rem .9rem; box-shadow:var(--shadow); min-width:120px;
+  }
+  .chip .k{font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint);}
+  .chip .v{font-family:var(--display); font-weight:600; font-size:1rem; color:var(--ink);}
+
+  .build-strip{margin-top:2.2rem; display:flex; flex-wrap:wrap; align-items:center; gap:.55rem;}
+  .build-strip .label{font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:.3rem;}
+  .tag{
+    font-family:var(--mono); font-size:.78rem; color:var(--indigo-deep);
+    background:var(--wash); border:1px solid var(--wash-2); border-radius:99px; padding:.28rem .7rem;
+  }
+
+  /* ---------- layout ---------- */
+  .layout{max-width:var(--maxw); margin:0 auto; padding:0 clamp(1rem,4vw,2rem); display:grid; grid-template-columns:250px 1fr; gap:clamp(1.6rem,4vw,3.4rem); align-items:start;}
+  .toc{position:sticky; top:76px; padding:2.4rem 0; max-height:calc(100vh - 76px); overflow:auto;}
+  .toc .toc-title{font-family:var(--mono); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin-bottom:.9rem;}
+  .toc ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.1rem;}
+  .toc a{
+    display:flex; gap:.65rem; align-items:baseline; text-decoration:none; color:var(--muted);
+    font-size:.9rem; padding:.4rem .6rem; border-radius:8px; border-left:2px solid transparent; transition:all .18s ease;
+  }
+  .toc a .n{font-family:var(--mono); font-size:.72rem; color:var(--faint); min-width:1.6em;}
+  .toc a:hover{background:var(--wash); color:var(--indigo-deep);}
+  .toc a.active{background:var(--wash); color:var(--indigo-deep); border-left-color:var(--indigo); font-weight:600;}
+  .toc a.active .n{color:var(--indigo);}
+
+  main{padding:2.4rem 0 4rem; min-width:0;}
+
+  /* ---------- sections ---------- */
+  .section{padding:2.2rem 0; scroll-margin-top:80px;}
+  .section + .section{border-top:1px solid var(--line-soft);}
+  .section h2{font-size:clamp(1.65rem,3.2vw,2.25rem); margin-bottom:.4rem;}
+  .section .sub{color:var(--muted); max-width:64ch; margin-bottom:1.6rem;}
+  .lede{font-size:1.08rem; color:var(--ink-soft);}
+
+  .card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:1.5rem clamp(1.1rem,2.5vw,1.7rem); box-shadow:var(--shadow);}
+  .grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem;}
+  .grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem;}
+
+  .callout{
+    border:1px solid var(--wash-2); background:var(--wash); border-radius:var(--radius); padding:1.2rem 1.3rem;
+    display:flex; gap:.9rem; align-items:flex-start;
+  }
+  .callout .ic{font-size:1.1rem; line-height:1.6;}
+  .callout.amber{border-color:#F3D89B; background:var(--amber-soft);}
+  .callout h4{font-size:1rem; margin-bottom:.25rem;}
+  .callout p{margin:0; color:var(--ink-soft); font-size:.95rem;}
+
+  ul.clean{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.55rem;}
+  ul.clean li{position:relative; padding-left:1.5rem; color:var(--ink-soft);}
+  ul.clean li::before{content:"›"; position:absolute; left:.2rem; top:-.02rem; color:var(--indigo); font-family:var(--mono); font-weight:600;}
+
+  .outcome-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.8rem;}
+  .outcome{background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); padding:.9rem 1rem; display:flex; gap:.7rem; align-items:flex-start; box-shadow:var(--shadow);}
+  .outcome .dot{margin-top:.35rem; flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--indigo);}
+  .outcome span{color:var(--ink-soft); font-size:.95rem;}
+
+  /* setup steps */
+  .steps{display:flex; flex-direction:column; gap:.7rem; counter-reset:step;}
+  .step{display:flex; gap:1rem; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1rem 1.1rem; box-shadow:var(--shadow);}
+  .step .idx{counter-increment:step; font-family:var(--mono); font-weight:600; color:var(--indigo); background:var(--wash); border:1px solid var(--wash-2); border-radius:8px; width:34px; height:34px; display:grid; place-items:center; flex:0 0 auto;}
+  .step .idx::before{content:counter(step,decimal-leading-zero);}
+  .step h4{font-size:1rem; margin-bottom:.2rem;}
+  .step p{margin:0; font-size:.93rem; color:var(--muted);}
+  .step code{font-family:var(--mono); font-size:.85em; background:var(--paper-2); border:1px solid var(--line); padding:.1rem .4rem; border-radius:6px; color:var(--indigo-deep);}
+
+  /* ---------- weeks ---------- */
+  .weeks{display:flex; flex-direction:column; gap:1.4rem;}
+  .week{position:relative; padding-left:3.1rem;}
+  .week-spine{position:absolute; left:1.05rem; top:.4rem; bottom:-1.4rem; width:2px; background:var(--line);}
+  .week:last-child .week-spine{bottom:2rem;}
+  .week-spine-fill{position:absolute; left:0; top:0; width:2px; height:0%; background:linear-gradient(180deg,var(--indigo),var(--indigo-700)); transition:height .6s cubic-bezier(.22,1,.36,1);}
+  .week-node{
+    position:absolute; left:.28rem; top:.15rem; z-index:2;
+    width:34px; height:34px; border-radius:50%; background:var(--white); border:2px solid var(--line);
+    display:grid; place-items:center; font-family:var(--mono); font-weight:600; font-size:.82rem; color:var(--faint);
+    transition:all .35s ease;
+  }
+  .week.done .week-node{background:var(--indigo); border-color:var(--indigo); color:#fff; box-shadow:0 0 0 5px var(--wash);}
+  .week.done .week-node::after{content:"✓"; font-size:.95rem;}
+  .week.done .week-node .wn{display:none;}
+
+  .week-card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+  .week-head{padding:1.2rem clamp(1.1rem,2.4vw,1.6rem); border-bottom:1px solid var(--line-soft); display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:baseline; justify-content:space-between;}
+  .week-head .wk-label{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--indigo-700);}
+  .week-head h3{font-size:clamp(1.25rem,2.6vw,1.6rem); margin-top:.25rem;}
+  .week-head .wk-hours{font-family:var(--mono); font-size:.74rem; color:var(--muted); background:var(--paper-2); border:1px solid var(--line); border-radius:99px; padding:.25rem .7rem;}
+  .week-summary{color:var(--ink-soft); margin:.5rem 0 0; max-width:66ch;}
+  .week-body{padding:1.3rem clamp(1.1rem,2.4vw,1.6rem) 1.5rem;}
+
+  .block{margin-top:1.5rem;}
+  .block:first-child{margin-top:0;}
+  .block-h{display:flex; align-items:center; gap:.6rem; margin-bottom:.7rem;}
+  .block-h .bh-ic{width:26px; height:26px; border-radius:7px; background:var(--wash); border:1px solid var(--wash-2); display:grid; place-items:center; font-size:.8rem; flex:0 0 auto;}
+  .block-h h4{font-size:.82rem; font-family:var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink); font-weight:600;}
+  .notes p{color:var(--ink-soft);}
+  .notes p:last-child{margin-bottom:0;}
+  .notes code, .inline-code{font-family:var(--mono); font-size:.86em; background:var(--paper-2); border:1px solid var(--line); padding:.08rem .38rem; border-radius:6px; color:var(--indigo-deep);}
+  .concepts{display:flex; flex-wrap:wrap; gap:.45rem;}
+  .concepts .tag{background:var(--paper-2); color:var(--ink-soft); border-color:var(--line);}
+
+  /* checkable items */
+  .checklist{display:flex; flex-direction:column; gap:.1rem;}
+  .check{display:flex; gap:.7rem; align-items:flex-start; padding:.5rem .55rem; border-radius:9px; cursor:pointer; transition:background .15s ease;}
+  .check:hover{background:var(--wash);}
+  .check input{position:absolute; opacity:0; width:0; height:0;}
+  .check .box{flex:0 0 auto; margin-top:.15rem; width:19px; height:19px; border-radius:6px; border:2px solid var(--line); background:var(--white); display:grid; place-items:center; transition:all .18s ease;}
+  .check .box::after{content:"✓"; font-size:.72rem; color:#fff; transform:scale(0); transition:transform .18s ease;}
+  .check input:checked + .box{background:var(--indigo); border-color:var(--indigo);}
+  .check input:checked + .box::after{transform:scale(1);}
+  .check input:focus-visible + .box{outline:2.5px solid var(--indigo); outline-offset:2px;}
+  .check .txt{color:var(--ink-soft); font-size:.96rem;}
+  .check input:checked ~ .txt{color:var(--faint); text-decoration:line-through; text-decoration-color:var(--wash-2);}
+
+  .project{border:1px dashed var(--wash-2); background:linear-gradient(180deg,var(--wash),transparent 90%); border-radius:var(--radius); padding:1.1rem 1.2rem;}
+  .project .p-tag{font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--indigo-700); display:inline-block; margin-bottom:.35rem;}
+  .project h5{font-family:var(--display); font-size:1.08rem; font-weight:600; margin:0 0 .4rem;}
+  .project p{margin:0 0 .6rem; color:var(--ink-soft); font-size:.95rem;}
+
+  .res-list{display:flex; flex-direction:column; gap:.3rem;}
+  .res-list a{display:flex; gap:.55rem; align-items:baseline; text-decoration:none; padding:.35rem 0; border-bottom:1px solid var(--line-soft); font-size:.93rem;}
+  .res-list a:last-child{border-bottom:none;}
+  .res-list a .r-ic{font-family:var(--mono); color:var(--indigo); font-size:.8rem;}
+  .res-list a .r-t{color:var(--ink-soft);}
+  .res-list a:hover .r-t{color:var(--indigo-deep);}
+  .res-list a .r-d{color:var(--faint); font-size:.82rem;}
+
+  details.qa{border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--white); margin-bottom:.5rem; overflow:hidden;}
+  details.qa summary{cursor:pointer; padding:.75rem 1rem; font-weight:600; font-size:.94rem; color:var(--ink); list-style:none; display:flex; gap:.6rem; align-items:center;}
+  details.qa summary::-webkit-details-marker{display:none;}
+  details.qa summary::before{content:"?"; font-family:var(--mono); color:var(--indigo); background:var(--wash); border:1px solid var(--wash-2); border-radius:6px; width:22px; height:22px; display:grid; place-items:center; font-size:.78rem; flex:0 0 auto;}
+  details.qa[open] summary{border-bottom:1px solid var(--line-soft);}
+  details.qa .qa-body{padding:.8rem 1rem 1rem 2.5rem; color:var(--ink-soft); font-size:.93rem;}
+
+  /* rubric table */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:.92rem;}
+  th,td{text-align:left; padding:.8rem 1rem; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  thead th{font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--indigo-deep); background:var(--wash);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--paper-2);}
+  td .crit{font-weight:600; color:var(--ink);}
+
+  .glossary{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:.8rem;}
+  .term{background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); padding:.9rem 1.05rem; box-shadow:var(--shadow);}
+  .term dt{font-family:var(--display); font-weight:600; color:var(--indigo-deep); margin-bottom:.15rem;}
+  .term dd{margin:0; font-size:.9rem; color:var(--muted);}
+
+  /* footer */
+  footer{border-top:1px solid var(--line); background:var(--white);}
+  .footer-inner{max-width:var(--maxw); margin:0 auto; padding:2.4rem clamp(1rem,4vw,2rem); display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center; color:var(--muted); font-size:.88rem;}
+  .footer-inner .mono{color:var(--faint);}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1);}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* responsive */
+  @media (max-width:940px){
+    .layout{grid-template-columns:1fr;}
+    .toc{position:relative; top:0; max-height:none; padding:1.4rem 0 0; overflow:visible;}
+    .toc-inner{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; box-shadow:var(--shadow);}
+    .toc ol{display:grid; grid-template-columns:1fr 1fr; gap:.1rem .8rem;}
+    main{padding-top:1rem;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .toc ol{grid-template-columns:1fr;}
+    .week{padding-left:0;}
+    .week-spine,.week-node{display:none;}
+    .chip{min-width:calc(50% - .3rem);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important; animation:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="glyph">&lt;/&gt;</span> Frontend Dev Intensive <small>· 6 weeks</small></div>
+    <div class="progress-wrap" title="Your progress through the course">
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="progress-num" id="progressNum">0%</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">6-Week Intensive · Zero to Modern Frontend</p>
+    <h1>Build for the <span class="accent">web</span>, from first tag to shipped app.</h1>
+    <p class="lead">A hands-on bootcamp that takes you from never having written a line of code to deploying a tested, accessible, production-grade React application. Every week ends with something real you built yourself.</p>
+    <div class="prepared"><span>✎</span> Prepared for <b>Prajwal Karki</b> · Instructor-led syllabus &amp; study guide</div>
+
+    <div class="chips">
+      <div class="chip"><span class="k">Level</span><span class="v">Beginner → Job-ready</span></div>
+      <div class="chip"><span class="k">Duration</span><span class="v">6 weeks</span></div>
+      <div class="chip"><span class="k">Weekly load</span><span class="v">15–20 hrs</span></div>
+      <div class="chip"><span class="k">Format</span><span class="v">Project-based</span></div>
+      <div class="chip"><span class="k">Projects</span><span class="v">6 + capstone</span></div>
+    </div>
+
+    <div class="build-strip">
+      <span class="label">You'll learn</span>
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Flexbox/Grid</span><span class="tag">JavaScript</span><span class="tag">Git</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Testing</span><span class="tag">Accessibility</span><span class="tag">Performance</span><span class="tag">CI/CD</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Course contents">
+    <div class="toc-inner">
+      <div class="toc-title">Course contents</div>
+      <ol>
+        <li><a href="#overview"><span class="n">00</span><span>Overview</span></a></li>
+        <li><a href="#outcomes"><span class="n">·</span><span>What you'll learn</span></a></li>
+        <li><a href="#setup"><span class="n">·</span><span>Prerequisites &amp; setup</span></a></li>
+        <li><a href="#how"><span class="n">·</span><span>How the course works</span></a></li>
+        <li><a href="#week-1"><span class="n">01</span><span>Web &amp; HTML foundations</span></a></li>
+        <li><a href="#week-2"><span class="n">02</span><span>CSS &amp; responsive design</span></a></li>
+        <li><a href="#week-3"><span class="n">03</span><span>JavaScript</span></a></li>
+        <li><a href="#week-4"><span class="n">04</span><span>Tooling, Git &amp; TypeScript</span></a></li>
+        <li><a href="#week-5"><span class="n">05</span><span>React</span></a></li>
+        <li><a href="#week-6"><span class="n">06</span><span>Production frontend</span></a></li>
+        <li><a href="#capstone"><span class="n">★</span><span>Capstone project</span></a></li>
+        <li><a href="#assessment"><span class="n">·</span><span>Assessment &amp; grading</span></a></li>
+        <li><a href="#resources"><span class="n">·</span><span>Resource library</span></a></li>
+        <li><a href="#glossary"><span class="n">·</span><span>Glossary</span></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section class="section reveal" id="overview">
+      <p class="eyebrow">The brief</p>
+      <h2>Course overview</h2>
+      <p class="lede">This is an intensive, build-first course. You won't watch theory pile up for weeks before touching code — you write markup on day one and ship a live site by the end of week one. Each week layers a new skill onto a working foundation until you can plan, build, test, and deploy a modern web application on your own.</p>
+      <div class="grid-2" style="margin-top:1.4rem;">
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">◎</span><h4>Who this is for</h4></div>
+          <p style="color:var(--ink-soft); margin:0;">Complete beginners who are motivated and can commit real hours. No prior coding, design, or computer-science background is assumed. If you can use a web browser and are willing to be confused for a little while each day, you can do this.</p>
+        </div>
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">◈</span><h4>What makes it work</h4></div>
+          <p style="color:var(--ink-soft); margin:0;">Short reading, then immediate practice. Concepts are introduced in the smallest useful dose and reinforced by building something you keep. By week six you'll have a portfolio, not just notes.</p>
+        </div>
+      </div>
+      <div class="callout amber" style="margin-top:1.1rem;">
+        <span class="ic">⚡</span>
+        <div>
+          <h4>An honest word on intensity</h4>
+          <p>Going from zero to a full modern frontend stack in six weeks is genuinely demanding — plan for 15–20 focused hours a week. If life gets busy, stretch the calendar rather than skipping the projects; the projects are where the learning actually happens. Consistency beats cramming every time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <section class="section reveal" id="outcomes">
+      <p class="eyebrow">Outcomes</p>
+      <h2>What you'll be able to do</h2>
+      <p class="sub">By the final day, you'll have proven each of these by building it — not just reading about it.</p>
+      <div class="outcome-grid">
+        <div class="outcome"><span class="dot"></span><span>Structure any page with clean, semantic, accessible HTML.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Style and lay out responsive interfaces with modern CSS, Flexbox and Grid.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Write real JavaScript: logic, the DOM, events, and async data from APIs.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Use Git and GitHub confidently for version control and collaboration.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Add type safety with TypeScript and run a modern Vite toolchain.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Build component-driven UIs in React with hooks, routing and state.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Write automated tests and meet real accessibility standards.</span></div>
+        <div class="outcome"><span class="dot"></span><span>Measure performance and ship via an automated CI/CD pipeline.</span></div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section class="section reveal" id="setup">
+      <p class="eyebrow">Before day one</p>
+      <h2>Prerequisites &amp; setup</h2>
+      <p class="sub">You need a computer (Windows, macOS or Linux) with about 5&nbsp;GB free, a stable internet connection, and roughly an hour to get these tools in place. Do this the day before Week&nbsp;1.</p>
+      <div class="steps">
+        <div class="step"><span class="idx"></span><div><h4>Install a modern browser</h4><p>Google Chrome or Firefox — you'll live in their built-in <b>DevTools</b> (open with <code>F12</code>) for inspecting and debugging.</p></div></div>
+        <div class="step"><span class="idx"></span><div><h4>Install VS Code</h4><p>Your code editor. Add the extensions <code>Prettier</code>, <code>Live Server</code>, and <code>ESLint</code> from the Extensions panel once it's open.</p></div></div>
+        <div class="step"><span class="idx"></span><div><h4>Install Node.js (LTS)</h4><p>From <code>nodejs.org</code>. This gives you <code>node</code> and the <code>npm</code> package manager, used from Week&nbsp;4 onward. Verify with <code>node -v</code>.</p></div></div>
+        <div class="step"><span class="idx"></span><div><h4>Install Git</h4><p>From <code>git-scm.com</code>. Set your name and email so your commits are attributed to you. Verify with <code>git --version</code>.</p></div></div>
+        <div class="step"><span class="idx"></span><div><h4>Create free accounts</h4><p>Sign up for <b>GitHub</b> (host your code) and <b>Netlify</b> or <b>Vercel</b> (deploy your sites for free). You'll use these from Week&nbsp;1's project onward.</p></div></div>
+      </div>
+      <div class="callout" style="margin-top:1.1rem;">
+        <span class="ic">💡</span>
+        <div><h4>Tip: don't over-configure</h4><p>Resist the urge to install ten themes and forty extensions. A clean editor and a browser are enough. You can customize once the fundamentals feel comfortable.</p></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section reveal" id="how">
+      <p class="eyebrow">The rhythm</p>
+      <h2>How the course works</h2>
+      <p class="sub">Every week follows the same predictable loop, so you always know what to do next.</p>
+      <div class="grid-3">
+        <div class="card"><div class="block-h"><span class="bh-ic">📖</span><h4>Read &amp; learn</h4></div><p style="color:var(--ink-soft); margin:0; font-size:.95rem;">Work through the week's lesson notes and linked reading. Keep it short — aim to spend most of your time typing, not just reading.</p></div>
+        <div class="card"><div class="block-h"><span class="bh-ic">⌨️</span><h4>Practice</h4></div><p style="color:var(--ink-soft); margin:0; font-size:.95rem;">Do the hands-on exercises. Tick them off below as you go — your progress is saved right in this page.</p></div>
+        <div class="card"><div class="block-h"><span class="bh-ic">🚀</span><h4>Build &amp; ship</h4></div><p style="color:var(--ink-soft); margin:0; font-size:.95rem;">Complete the weekly project, push it to GitHub, and run the self-check. Each project is a portfolio piece.</p></div>
+      </div>
+      <div class="callout" style="margin-top:1.1rem;">
+        <span class="ic">✅</span>
+        <div><h4>Tracking your progress</h4><p>Tick the checkboxes next to objectives and exercises as you complete them. The bar at the top fills up and each week's node on the spine turns solid once you finish it — your progress is remembered on this device between sessions.</p></div>
+      </div>
+    </section>
+
+    <!-- WEEKS -->
+    <section class="section reveal" style="padding-bottom:1.2rem;">
+      <p class="eyebrow">The curriculum</p>
+      <h2>Six weeks, six things you built</h2>
+      <p class="sub">Each week is one module: read the notes, do the exercises, ship the project, run the self-check. The spine on the left fills as you complete each week.</p>
+    </section>
+
+    <div class="weeks">
+
+      <!-- WEEK 1 -->
+      <section class="week reveal" id="week-1">
+        <div class="week-spine"><div class="week-spine-fill"></div></div>
+        <div class="week-node"><span class="wn">01</span></div>
+        <div class="week-card">
+          <div class="week-head">
+            <div><div class="wk-label">Week 01 · Foundations</div><h3>How the web works &amp; HTML</h3></div>
+            <span class="wk-hours">~16 hrs</span>
+          </div>
+          <div class="week-body">
+            <p class="week-summary">Understand what actually happens when you load a page, then learn to structure real content with clean, semantic, accessible HTML — the skeleton every website is built on.</p>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">◎</span><h4>By the end you can</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w1-o1"><span class="box"></span><span class="txt">Explain what happens when you type a URL and hit Enter (DNS, HTTP, the DOM).</span></label>
+                <label class="check"><input type="checkbox" id="w1-o2"><span class="box"></span><span class="txt">Structure a document using semantic HTML5 elements.</span></label>
+                <label class="check"><input type="checkbox" id="w1-o3"><span class="box"></span><span class="txt">Build accessible forms, links, images, lists and tables.</span></label>
+                <label class="check"><input type="checkbox" id="w1-o4"><span class="box"></span><span class="txt">Inspect and edit any live page with browser DevTools.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">📖</span><h4>Lesson notes</h4></div>
+              <div class="notes">
+                <p>The web is a conversation between a <b>client</b> (your browser) and a <b>server</b>. When you enter a URL, your browser resolves the domain to an IP address through <span class="inline-code">DNS</span>, opens an <span class="inline-code">HTTP(S)</span> connection, and requests a file. The server responds with HTML — plain text describing the structure and content of a page. The browser parses that text into the <b>DOM</b> (Document Object Model), a live tree of objects it renders and that JavaScript can later change. CSS, JavaScript and images are fetched as the browser discovers references to them.</p>
+                <p>HTML is about <b>meaning and structure</b>, not appearance. A heading is a heading because it's wrapped in <span class="inline-code">&lt;h1&gt;</span>, not because it looks big. Semantic elements like <span class="inline-code">&lt;header&gt;</span>, <span class="inline-code">&lt;nav&gt;</span>, <span class="inline-code">&lt;main&gt;</span>, <span class="inline-code">&lt;article&gt;</span> and <span class="inline-code">&lt;footer&gt;</span> describe the <i>role</i> of content so browsers, search engines and screen readers understand it. Choosing the right element is the single highest-leverage habit for accessibility.</p>
+                <p>Forms collect input. Every input should have a matching <span class="inline-code">&lt;label&gt;</span>, a sensible <span class="inline-code">type</span>, and a clear name. Images need meaningful <span class="inline-code">alt</span> text. Links navigate; buttons perform actions — using the right one matters for keyboard and assistive-technology users. Build the habit of validating your HTML and reading the DevTools Elements panel to see the DOM the browser actually built.</p>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">#</span><h4>Key concepts</h4></div>
+              <div class="concepts"><span class="tag">DNS</span><span class="tag">HTTP</span><span class="tag">DOM</span><span class="tag">semantic elements</span><span class="tag">heading hierarchy</span><span class="tag">links vs buttons</span><span class="tag">forms &amp; labels</span><span class="tag">alt text</span><span class="tag">tables</span><span class="tag">DevTools</span></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">⌨️</span><h4>Hands-on exercises</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w1-e1"><span class="box"></span><span class="txt">Type the full HTML boilerplate from memory (doctype, html, head, body).</span></label>
+                <label class="check"><input type="checkbox" id="w1-e2"><span class="box"></span><span class="txt">Mark up a short article with only semantic elements — no <span class="inline-code">&lt;div&gt;</span> allowed.</span></label>
+                <label class="check"><input type="checkbox" id="w1-e3"><span class="box"></span><span class="txt">Build a contact form: labelled inputs, a select, radios, and a submit button.</span></label>
+                <label class="check"><input type="checkbox" id="w1-e4"><span class="box"></span><span class="txt">Recreate a small data table with proper <span class="inline-code">&lt;thead&gt;</span> / <span class="inline-code">&lt;tbody&gt;</span>.</span></label>
+                <label class="check"><input type="checkbox" id="w1-e5"><span class="box"></span><span class="txt">Use DevTools to change a live website's headline text.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="project">
+                <span class="p-tag">Weekly project</span>
+                <h5>Personal profile page</h5>
+                <p>A single semantic HTML page about you: a header with your name and tagline, an "about" section, a skills list, a contact form, and a footer. No CSS yet — focus entirely on clean structure.</p>
+                <div class="checklist">
+                  <label class="check"><input type="checkbox" id="w1-p1"><span class="box"></span><span class="txt">Passes the W3C HTML validator with zero errors.</span></label>
+                  <label class="check"><input type="checkbox" id="w1-p2"><span class="box"></span><span class="txt">Pushed to a GitHub repository.</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">🔗</span><h4>Resources</h4></div>
+                <div class="res-list">
+                  <a href="https://developer.mozilla.org/en-US/docs/Learn/HTML" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — Structuring the web with HTML</span></a>
+                  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — HTML element reference</span></a>
+                  <a href="https://web.dev/learn/html" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">web.dev — Learn HTML</span></a>
+                  <a href="https://validator.w3.org/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">W3C — Markup validation service</span></a>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">✓</span><h4>Self-check</h4></div>
+                <details class="qa"><summary>What's the difference between <span class="inline-code">&lt;section&gt;</span> and <span class="inline-code">&lt;div&gt;</span>?</summary><div class="qa-body"><span class="inline-code">&lt;section&gt;</span> carries semantic meaning — a thematic grouping, usually with a heading. <span class="inline-code">&lt;div&gt;</span> is a generic container with no meaning; reach for it only when no semantic element fits.</div></details>
+                <details class="qa"><summary>Why does every input need a <span class="inline-code">&lt;label&gt;</span>?</summary><div class="qa-body">The label makes the control usable by screen readers and enlarges its clickable area — clicking the label focuses the input.</div></details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEK 2 -->
+      <section class="week reveal" id="week-2">
+        <div class="week-spine"><div class="week-spine-fill"></div></div>
+        <div class="week-node"><span class="wn">02</span></div>
+        <div class="week-card">
+          <div class="week-head">
+            <div><div class="wk-label">Week 02 · Styling</div><h3>CSS &amp; responsive design</h3></div>
+            <span class="wk-hours">~17 hrs</span>
+          </div>
+          <div class="week-body">
+            <p class="week-summary">Turn structured HTML into responsive, good-looking interfaces using the modern CSS layout tools — Flexbox and Grid — and a mobile-first mindset.</p>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">◎</span><h4>By the end you can</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w2-o1"><span class="box"></span><span class="txt">Apply CSS with selectors and reason about the cascade, specificity and inheritance.</span></label>
+                <label class="check"><input type="checkbox" id="w2-o2"><span class="box"></span><span class="txt">Use the box model and modern units confidently.</span></label>
+                <label class="check"><input type="checkbox" id="w2-o3"><span class="box"></span><span class="txt">Build layouts with Flexbox and CSS Grid.</span></label>
+                <label class="check"><input type="checkbox" id="w2-o4"><span class="box"></span><span class="txt">Make any layout responsive, mobile-first, with media queries.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">📖</span><h4>Lesson notes</h4></div>
+              <div class="notes">
+                <p>CSS styles the DOM by matching <b>selectors</b> to elements and declaring properties. When several rules target the same element, three things decide the winner: importance, <b>specificity</b> (how specific the selector is), and source order (later wins). Understanding the cascade ends the "why won't this style apply?" frustration. <b>Inheritance</b> means some properties — like <span class="inline-code">color</span> and <span class="inline-code">font</span> — flow down to children automatically.</p>
+                <p>Every element is a box: content, padding, border, margin. Set <span class="inline-code">box-sizing: border-box</span> once, globally, and sizing becomes intuitive. Prefer relative units — <span class="inline-code">rem</span> for type and spacing, <span class="inline-code">%</span> and <span class="inline-code">fr</span> for layout, viewport units where they help — so your design scales instead of breaking at different sizes.</p>
+                <p>Two layout systems do almost all the work. <b>Flexbox</b> arranges items in one dimension (a row or a column) — perfect for navbars, toolbars and centering. <b>Grid</b> arranges items in two dimensions at once — ideal for page layouts and card galleries. <b>Responsive design</b> means going mobile-first: write the small-screen styles first, then use <span class="inline-code">min-width</span> media queries to enhance for larger screens.</p>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">#</span><h4>Key concepts</h4></div>
+              <div class="concepts"><span class="tag">selectors</span><span class="tag">cascade</span><span class="tag">specificity</span><span class="tag">inheritance</span><span class="tag">box model</span><span class="tag">box-sizing</span><span class="tag">rem / % / fr</span><span class="tag">Flexbox</span><span class="tag">Grid</span><span class="tag">media queries</span><span class="tag">mobile-first</span><span class="tag">transitions</span></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">⌨️</span><h4>Hands-on exercises</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w2-e1"><span class="box"></span><span class="txt">Center a box horizontally and vertically three different ways.</span></label>
+                <label class="check"><input type="checkbox" id="w2-e2"><span class="box"></span><span class="txt">Build a responsive navigation bar with Flexbox.</span></label>
+                <label class="check"><input type="checkbox" id="w2-e3"><span class="box"></span><span class="txt">Lay out a 3-column card gallery with Grid that collapses to 1 column on mobile.</span></label>
+                <label class="check"><input type="checkbox" id="w2-e4"><span class="box"></span><span class="txt">Style your Week 1 profile page into something you'd share.</span></label>
+                <label class="check"><input type="checkbox" id="w2-e5"><span class="box"></span><span class="txt">Finish Flexbox Froggy and Grid Garden.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="project">
+                <span class="p-tag">Weekly project</span>
+                <h5>Responsive landing page</h5>
+                <p>A multi-section marketing landing page — hero, features grid, testimonial, footer — that looks great everywhere from a 320px phone to a wide desktop.</p>
+                <div class="checklist">
+                  <label class="check"><input type="checkbox" id="w2-p1"><span class="box"></span><span class="txt">Fully responsive with no horizontal scroll at any width.</span></label>
+                  <label class="check"><input type="checkbox" id="w2-p2"><span class="box"></span><span class="txt">Deployed live on Netlify or Vercel; URL shared.</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">🔗</span><h4>Resources</h4></div>
+                <div class="res-list">
+                  <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — Learn CSS</span></a>
+                  <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">CSS-Tricks — Complete guide to Flexbox</span></a>
+                  <a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">CSS-Tricks — Complete guide to Grid</span></a>
+                  <a href="https://flexboxfroggy.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Flexbox Froggy (game)</span></a>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">✓</span><h4>Self-check</h4></div>
+                <details class="qa"><summary>When would you use Grid over Flexbox?</summary><div class="qa-body">Use Grid for two-dimensional layouts (rows and columns together, like a page or gallery); use Flexbox for one-dimensional flows (a single row or column, like a navbar).</div></details>
+                <details class="qa"><summary>What does "mobile-first" mean?</summary><div class="qa-body">Write base styles for small screens, then add <span class="inline-code">min-width</span> media queries to layer on enhancements for larger screens — simpler CSS and better performance on phones.</div></details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEK 3 -->
+      <section class="week reveal" id="week-3">
+        <div class="week-spine"><div class="week-spine-fill"></div></div>
+        <div class="week-node"><span class="wn">03</span></div>
+        <div class="week-card">
+          <div class="week-head">
+            <div><div class="wk-label">Week 03 · Logic</div><h3>JavaScript</h3></div>
+            <span class="wk-hours">~18 hrs</span>
+          </div>
+          <div class="week-body">
+            <p class="week-summary">Add behaviour and logic to your pages: the language fundamentals, working with data, manipulating the DOM, handling events, and fetching live data from an API.</p>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">◎</span><h4>By the end you can</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w3-o1"><span class="box"></span><span class="txt">Use JavaScript's core building blocks: variables, types, control flow, functions.</span></label>
+                <label class="check"><input type="checkbox" id="w3-o2"><span class="box"></span><span class="txt">Work fluently with arrays and objects and their key methods.</span></label>
+                <label class="check"><input type="checkbox" id="w3-o3"><span class="box"></span><span class="txt">Select, create and update DOM elements and respond to events.</span></label>
+                <label class="check"><input type="checkbox" id="w3-o4"><span class="box"></span><span class="txt">Fetch data from an API with async/await and render it.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">📖</span><h4>Lesson notes</h4></div>
+              <div class="notes">
+                <p>JavaScript makes pages interactive. Start with fundamentals: declare values with <span class="inline-code">const</span> (and <span class="inline-code">let</span> only when you must reassign), learn the primitive types, and control flow with <span class="inline-code">if/else</span>, loops and functions. Modern JS (ES6+) gives you arrow functions, template literals, destructuring, spread and modules — learn these early rather than older syntax, because you'll use them constantly.</p>
+                <p>Arrays and objects are how you model data. Master the iteration methods — <span class="inline-code">map</span> to transform, <span class="inline-code">filter</span> to select, <span class="inline-code">find</span> to locate, <span class="inline-code">reduce</span> to aggregate, <span class="inline-code">forEach</span> to act. Thinking in these instead of manual <span class="inline-code">for</span>-loops is the mental shift from "scripting" to "programming".</p>
+                <p>In the browser, JavaScript's job is usually to read and change the DOM in response to events: select elements with <span class="inline-code">querySelector</span>, listen with <span class="inline-code">addEventListener</span>, and update the page. Most real apps also need data from elsewhere: the <span class="inline-code">fetch</span> API returns Promises, and <span class="inline-code">async/await</span> lets you write asynchronous code that reads top-to-bottom. Always handle loading and error states — real networks fail.</p>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">#</span><h4>Key concepts</h4></div>
+              <div class="concepts"><span class="tag">const / let</span><span class="tag">types</span><span class="tag">functions</span><span class="tag">arrow functions</span><span class="tag">template literals</span><span class="tag">destructuring</span><span class="tag">map / filter / reduce</span><span class="tag">objects</span><span class="tag">DOM</span><span class="tag">events</span><span class="tag">Promises</span><span class="tag">async / await</span><span class="tag">fetch</span><span class="tag">JSON</span></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">⌨️</span><h4>Hands-on exercises</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w3-e1"><span class="box"></span><span class="txt">Write functions for FizzBuzz and a temperature converter.</span></label>
+                <label class="check"><input type="checkbox" id="w3-e2"><span class="box"></span><span class="txt">Transform an array of objects using map, filter and reduce.</span></label>
+                <label class="check"><input type="checkbox" id="w3-e3"><span class="box"></span><span class="txt">Build a click counter and a live text-input mirror.</span></label>
+                <label class="check"><input type="checkbox" id="w3-e4"><span class="box"></span><span class="txt">Fetch from a public API and render the result to the page.</span></label>
+                <label class="check"><input type="checkbox" id="w3-e5"><span class="box"></span><span class="txt">Handle a failed fetch gracefully with try/catch.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="project">
+                <span class="p-tag">Weekly project</span>
+                <h5>Interactive app — weather or to-do</h5>
+                <p>A working app that takes user input, manages state in JavaScript, and either fetches live weather for a city or persists a to-do list. It must render clear loading and error states.</p>
+                <div class="checklist">
+                  <label class="check"><input type="checkbox" id="w3-p1"><span class="box"></span><span class="txt">No uncaught errors in the console.</span></label>
+                  <label class="check"><input type="checkbox" id="w3-p2"><span class="box"></span><span class="txt">Deployed live with a short README explaining how it works.</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">🔗</span><h4>Resources</h4></div>
+                <div class="res-list">
+                  <a href="https://javascript.info/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">javascript.info — The Modern JavaScript Tutorial</span></a>
+                  <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — Learn JavaScript</span></a>
+                  <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — Asynchronous JavaScript</span></a>
+                  <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — Fetch API</span></a>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">✓</span><h4>Self-check</h4></div>
+                <details class="qa"><summary>What's the difference between <span class="inline-code">==</span> and <span class="inline-code">===</span>?</summary><div class="qa-body"><span class="inline-code">===</span> compares value and type with no coercion; <span class="inline-code">==</span> coerces types first and causes surprising bugs. Default to <span class="inline-code">===</span>.</div></details>
+                <details class="qa"><summary>Why prefer async/await over nested callbacks?</summary><div class="qa-body">It lets asynchronous code read sequentially, top-to-bottom, is easier to reason about, and integrates cleanly with <span class="inline-code">try/catch</span> for error handling.</div></details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEK 4 -->
+      <section class="week reveal" id="week-4">
+        <div class="week-spine"><div class="week-spine-fill"></div></div>
+        <div class="week-node"><span class="wn">04</span></div>
+        <div class="week-card">
+          <div class="week-head">
+            <div><div class="wk-label">Week 04 · Workflow</div><h3>Tooling, Git &amp; TypeScript</h3></div>
+            <span class="wk-hours">~17 hrs</span>
+          </div>
+          <div class="week-body">
+            <p class="week-summary">Graduate from single files to a real project workflow: the terminal, version control with Git and GitHub, an npm + Vite build, and type-safe code with TypeScript.</p>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">◎</span><h4>By the end you can</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w4-o1"><span class="box"></span><span class="txt">Use the command line for everyday file and project tasks.</span></label>
+                <label class="check"><input type="checkbox" id="w4-o2"><span class="box"></span><span class="txt">Version your work with Git and collaborate through GitHub.</span></label>
+                <label class="check"><input type="checkbox" id="w4-o3"><span class="box"></span><span class="txt">Scaffold and run a project with npm and Vite.</span></label>
+                <label class="check"><input type="checkbox" id="w4-o4"><span class="box"></span><span class="txt">Add types to JavaScript with TypeScript and read type errors.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">📖</span><h4>Lesson notes</h4></div>
+              <div class="notes">
+                <p>Professional frontend work happens in the terminal and in version control. Learn the handful of shell commands you use daily (<span class="inline-code">cd</span>, <span class="inline-code">ls</span>, <span class="inline-code">mkdir</span>, <span class="inline-code">mv</span>, <span class="inline-code">rm</span>) and the core Git loop: <span class="inline-code">status</span> → <span class="inline-code">add</span> → <span class="inline-code">commit</span> → <span class="inline-code">push</span>. Git is your undo button, your history and your collaboration tool. Commit small and often with clear messages, branch for new work, and push to GitHub to back up and share.</p>
+                <p>Modern apps aren't single files opened in a browser — they're <b>built</b>. Node.js runs JavaScript outside the browser and <span class="inline-code">npm</span> installs packages. <b>Vite</b> is a fast build tool that gives you a dev server with instant reload and bundles your app for production. Learn to read <span class="inline-code">package.json</span>, run npm scripts, and understand <span class="inline-code">node_modules</span> (and why it's git-ignored).</p>
+                <p><b>TypeScript</b> is JavaScript with a type system on top. It catches whole categories of bugs before you run the code and makes your editor dramatically smarter with autocomplete and inline docs. Start light: annotate function parameters and return types, describe object shapes with interfaces, and let inference do the rest. You don't need advanced generics on day one.</p>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">#</span><h4>Key concepts</h4></div>
+              <div class="concepts"><span class="tag">shell basics</span><span class="tag">git add / commit / push</span><span class="tag">branches &amp; merges</span><span class="tag">GitHub</span><span class="tag">pull requests</span><span class="tag">Node.js</span><span class="tag">npm &amp; package.json</span><span class="tag">npm scripts</span><span class="tag">Vite</span><span class="tag">ES modules</span><span class="tag">TS types</span><span class="tag">interfaces</span><span class="tag">type inference</span></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">⌨️</span><h4>Hands-on exercises</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w4-e1"><span class="box"></span><span class="txt">Initialise a Git repo, make three commits, and push to GitHub.</span></label>
+                <label class="check"><input type="checkbox" id="w4-e2"><span class="box"></span><span class="txt">Create a branch, make a change, and open a pull request.</span></label>
+                <label class="check"><input type="checkbox" id="w4-e3"><span class="box"></span><span class="txt">Scaffold a vanilla Vite project and run the dev server.</span></label>
+                <label class="check"><input type="checkbox" id="w4-e4"><span class="box"></span><span class="txt">Convert a small JS file to TypeScript and fix the errors it surfaces.</span></label>
+                <label class="check"><input type="checkbox" id="w4-e5"><span class="box"></span><span class="txt">Type an object with an interface and a function's params and return.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="project">
+                <span class="p-tag">Weekly project</span>
+                <h5>Rebuild your Week 3 app with Vite + TypeScript</h5>
+                <p>Migrate your interactive app into a Vite project written in TypeScript, versioned properly on GitHub with a meaningful commit history.</p>
+                <div class="checklist">
+                  <label class="check"><input type="checkbox" id="w4-p1"><span class="box"></span><span class="txt">Builds cleanly with <span class="inline-code">npm run build</span> and no TypeScript errors.</span></label>
+                  <label class="check"><input type="checkbox" id="w4-p2"><span class="box"></span><span class="txt">Repo has a clear commit history and a README.</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">🔗</span><h4>Resources</h4></div>
+                <div class="res-list">
+                  <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Pro Git — the free book</span></a>
+                  <a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">GitHub — Get started docs</span></a>
+                  <a href="https://vitejs.dev/guide/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Vite — Getting started</span></a>
+                  <a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">TypeScript — Handbook</span></a>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">✓</span><h4>Self-check</h4></div>
+                <details class="qa"><summary>What does <span class="inline-code">git commit</span> do that <span class="inline-code">git add</span> doesn't?</summary><div class="qa-body"><span class="inline-code">git add</span> stages changes for the next commit; <span class="inline-code">git commit</span> records the staged snapshot into history with a message. Add is choosing what goes in; commit is saving it.</div></details>
+                <details class="qa"><summary>What problem does TypeScript solve?</summary><div class="qa-body">It catches type-related bugs at author time, documents intent, and powers editor autocomplete — a little upfront annotation for far fewer runtime surprises.</div></details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEK 5 -->
+      <section class="week reveal" id="week-5">
+        <div class="week-spine"><div class="week-spine-fill"></div></div>
+        <div class="week-node"><span class="wn">05</span></div>
+        <div class="week-card">
+          <div class="week-head">
+            <div><div class="wk-label">Week 05 · Framework</div><h3>React</h3></div>
+            <span class="wk-hours">~19 hrs</span>
+          </div>
+          <div class="week-body">
+            <p class="week-summary">Build component-driven UIs with the most in-demand frontend library: JSX, props, state, hooks, routing and data fetching — all in TypeScript.</p>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">◎</span><h4>By the end you can</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w5-o1"><span class="box"></span><span class="txt">Compose UIs from reusable components with props.</span></label>
+                <label class="check"><input type="checkbox" id="w5-o2"><span class="box"></span><span class="txt">Manage local state with useState and side effects with useEffect.</span></label>
+                <label class="check"><input type="checkbox" id="w5-o3"><span class="box"></span><span class="txt">Render lists, handle forms, and conditionally show UI.</span></label>
+                <label class="check"><input type="checkbox" id="w5-o4"><span class="box"></span><span class="txt">Add client-side routing and fetch data in a React app.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">📖</span><h4>Lesson notes</h4></div>
+              <div class="notes">
+                <p>React lets you describe your UI as a function of data. You build small <b>components</b> — functions that return <b>JSX</b>, an HTML-like syntax — and compose them into a tree. Data flows down through <b>props</b>; when data changes, React efficiently re-renders the affected parts. This declarative model ("here's what the UI should look like for this data") replaces manual DOM updates and is why React scales to large apps.</p>
+                <p><b>State</b> is data that changes over time. <span class="inline-code">useState</span> gives a component its own memory; calling the setter triggers a re-render with the new value. <span class="inline-code">useEffect</span> runs code in response to renders — fetching data, subscriptions, syncing with the outside world. The rules of hooks (call them at the top level, only in components) matter — learn them early. Lists need stable <span class="inline-code">key</span> props; forms are usually "controlled" by state.</p>
+                <p>Real apps have multiple pages and shared data. <b>React Router</b> maps URLs to components for navigation without full page reloads. For state shared across many components, start with lifting state up and the <b>Context API</b> before reaching for a dedicated library. Fetch data inside effects (or a data library), and always render loading and error states — the same discipline from Week 3, now in components.</p>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">#</span><h4>Key concepts</h4></div>
+              <div class="concepts"><span class="tag">components</span><span class="tag">JSX</span><span class="tag">props</span><span class="tag">state</span><span class="tag">useState</span><span class="tag">useEffect</span><span class="tag">events</span><span class="tag">lists &amp; keys</span><span class="tag">conditional rendering</span><span class="tag">controlled forms</span><span class="tag">rules of hooks</span><span class="tag">custom hooks</span><span class="tag">Context</span><span class="tag">React Router</span></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">⌨️</span><h4>Hands-on exercises</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w5-e1"><span class="box"></span><span class="txt">Build reusable Button and Card components with props.</span></label>
+                <label class="check"><input type="checkbox" id="w5-e2"><span class="box"></span><span class="txt">Create a counter and a controlled search input with useState.</span></label>
+                <label class="check"><input type="checkbox" id="w5-e3"><span class="box"></span><span class="txt">Render a filtered list from an array with keys.</span></label>
+                <label class="check"><input type="checkbox" id="w5-e4"><span class="box"></span><span class="txt">Fetch and display API data inside useEffect with loading/error UI.</span></label>
+                <label class="check"><input type="checkbox" id="w5-e5"><span class="box"></span><span class="txt">Add two routes with React Router and navigate between them.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="project">
+                <span class="p-tag">Weekly project</span>
+                <h5>Multi-page React app</h5>
+                <p>A React + TypeScript app (Vite) with at least two routes that fetches from a public API, lets the user search or filter, and handles loading and error states cleanly.</p>
+                <div class="checklist">
+                  <label class="check"><input type="checkbox" id="w5-p1"><span class="box"></span><span class="txt">Componentised sensibly with no console warnings (keys, etc.).</span></label>
+                  <label class="check"><input type="checkbox" id="w5-p2"><span class="box"></span><span class="txt">Deployed live and linked from the README.</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">🔗</span><h4>Resources</h4></div>
+                <div class="res-list">
+                  <a href="https://react.dev/learn" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">react.dev — Learn React (official)</span></a>
+                  <a href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">react.dev — Thinking in React</span></a>
+                  <a href="https://reactrouter.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">React Router — official docs</span></a>
+                  <a href="https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN — Client-side frameworks intro</span></a>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">✓</span><h4>Self-check</h4></div>
+                <details class="qa"><summary>What's the difference between props and state?</summary><div class="qa-body">Props are inputs passed in from a parent (read-only inside the component); state is data the component owns and can change over time, triggering re-renders.</div></details>
+                <details class="qa"><summary>Why do list items need a <span class="inline-code">key</span>?</summary><div class="qa-body">Keys give React a stable identity for each item so it can update, reorder and remove them efficiently and correctly, instead of re-creating DOM.</div></details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEK 6 -->
+      <section class="week reveal" id="week-6">
+        <div class="week-spine"><div class="week-spine-fill"></div></div>
+        <div class="week-node"><span class="wn">06</span></div>
+        <div class="week-card">
+          <div class="week-head">
+            <div><div class="wk-label">Week 06 · Production</div><h3>Testing, accessibility, performance &amp; CI/CD</h3></div>
+            <span class="wk-hours">~18 hrs</span>
+          </div>
+          <div class="week-body">
+            <p class="week-summary">Make it professional: automated tests, real accessibility, measured performance, and an automated pipeline that ships your work — then plan your capstone.</p>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">◎</span><h4>By the end you can</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w6-o1"><span class="box"></span><span class="txt">Write unit and component tests with Vitest and React Testing Library.</span></label>
+                <label class="check"><input type="checkbox" id="w6-o2"><span class="box"></span><span class="txt">Meet core accessibility standards and test with keyboard and screen reader.</span></label>
+                <label class="check"><input type="checkbox" id="w6-o3"><span class="box"></span><span class="txt">Measure and improve performance with Lighthouse.</span></label>
+                <label class="check"><input type="checkbox" id="w6-o4"><span class="box"></span><span class="txt">Automate linting, tests and deployment with a CI/CD pipeline.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">📖</span><h4>Lesson notes</h4></div>
+              <div class="notes">
+                <p><b>Tests</b> let you change code without fear. Unit tests check individual functions; component tests (React Testing Library) verify your UI the way a <i>user</i> experiences it — "when I click this, that appears" — rather than testing implementation details. Vitest runs them fast. You don't need 100% coverage; you need tests on the logic and flows that would hurt most if they broke.</p>
+                <p><b>Accessibility</b> (a11y) is part of doing the job correctly, and much of it is free if your HTML is semantic. Ensure keyboard operability (everything reachable and usable without a mouse), sufficient color contrast, visible focus, meaningful alt text and labels, and correct ARIA only where semantics fall short. Test by unplugging your mouse and running an automated audit. The <b>WCAG</b> guidelines are the standard to aim at.</p>
+                <p><b>Performance</b> and automation separate a demo from a product. Use <b>Lighthouse</b> to measure loading, interactivity and layout stability, then apply fixes like code-splitting, lazy-loading images and trimming bundle size. Finally, set up <b>CI/CD</b>: a GitHub Actions workflow that lints, runs your tests and deploys automatically on every push — so quality is enforced by the pipeline, not by memory.</p>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">#</span><h4>Key concepts</h4></div>
+              <div class="concepts"><span class="tag">unit tests</span><span class="tag">Vitest</span><span class="tag">React Testing Library</span><span class="tag">WCAG</span><span class="tag">ARIA</span><span class="tag">keyboard nav</span><span class="tag">color contrast</span><span class="tag">focus management</span><span class="tag">Lighthouse</span><span class="tag">code-splitting</span><span class="tag">lazy loading</span><span class="tag">ESLint / Prettier</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="bh-ic">⌨️</span><h4>Hands-on exercises</h4></div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" id="w6-e1"><span class="box"></span><span class="txt">Write unit tests for a pure function and get them passing.</span></label>
+                <label class="check"><input type="checkbox" id="w6-e2"><span class="box"></span><span class="txt">Write a component test that simulates a click and asserts the result.</span></label>
+                <label class="check"><input type="checkbox" id="w6-e3"><span class="box"></span><span class="txt">Audit a project with Lighthouse and fix two accessibility issues.</span></label>
+                <label class="check"><input type="checkbox" id="w6-e4"><span class="box"></span><span class="txt">Navigate one of your apps using only the keyboard; fix what breaks.</span></label>
+                <label class="check"><input type="checkbox" id="w6-e5"><span class="box"></span><span class="txt">Add a GitHub Actions workflow that runs lint + tests on push.</span></label>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="project">
+                <span class="p-tag">Weekly project</span>
+                <h5>Harden a previous project to production quality</h5>
+                <p>Take your Week 5 React app to production: add tests, fix accessibility and performance issues to a strong Lighthouse score, and wire up a CI pipeline that deploys on push.</p>
+                <div class="checklist">
+                  <label class="check"><input type="checkbox" id="w6-p1"><span class="box"></span><span class="txt">Green CI pipeline and a Lighthouse accessibility score of 95+.</span></label>
+                  <label class="check"><input type="checkbox" id="w6-p2"><span class="box"></span><span class="txt">Passing test suite committed to the repo.</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">🔗</span><h4>Resources</h4></div>
+                <div class="res-list">
+                  <a href="https://vitest.dev/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Vitest — official docs</span></a>
+                  <a href="https://testing-library.com/docs/react-testing-library/intro/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">React Testing Library — intro</span></a>
+                  <a href="https://web.dev/learn/accessibility" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">web.dev — Learn Accessibility</span></a>
+                  <a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Chrome — Lighthouse overview</span></a>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block-h"><span class="bh-ic">✓</span><h4>Self-check</h4></div>
+                <details class="qa"><summary>What should a component test assert on?</summary><div class="qa-body">User-visible behaviour and outcomes (what renders, what happens on interaction), not internal implementation details — so tests survive refactors.</div></details>
+                <details class="qa"><summary>Name three quick accessibility wins.</summary><div class="qa-body">Use semantic HTML, ensure visible keyboard focus and full keyboard operability, and provide sufficient color contrast plus alt text and labels.</div></details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.weeks -->
+
+    <!-- TAIL -->
+    <section class="section reveal" id="capstone">
+      <p class="eyebrow">The finale</p>
+      <h2>Capstone project</h2>
+      <p class="sub">Your capstone is the piece you'll put at the top of your portfolio and talk about in interviews. Choose something you actually care about and build it end-to-end using everything from the six weeks.</p>
+
+      <div class="project" style="margin-bottom:1.2rem;">
+        <span class="p-tag">The brief</span>
+        <h5>Design, build, test and ship a real application</h5>
+        <p>Scope it to something you can genuinely finish and polish — depth beats breadth. It should be a React + TypeScript application, built with Vite, that consumes real data, works on every screen size, is accessible and tested, and deploys automatically. Write a README that explains what it is, why you built it, and how to run it.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">✔</span><h4>Requirements</h4></div>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" id="cap-r1"><span class="box"></span><span class="txt">React + TypeScript app scaffolded with Vite.</span></label>
+            <label class="check"><input type="checkbox" id="cap-r2"><span class="box"></span><span class="txt">Multiple routes and reusable, well-structured components.</span></label>
+            <label class="check"><input type="checkbox" id="cap-r3"><span class="box"></span><span class="txt">Fetches and manages real data with loading and error states.</span></label>
+            <label class="check"><input type="checkbox" id="cap-r4"><span class="box"></span><span class="txt">Fully responsive and accessible (Lighthouse a11y 95+).</span></label>
+            <label class="check"><input type="checkbox" id="cap-r5"><span class="box"></span><span class="txt">Meaningful automated tests that pass.</span></label>
+            <label class="check"><input type="checkbox" id="cap-r6"><span class="box"></span><span class="txt">CI/CD pipeline that deploys on every push; live URL + README.</span></label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">💡</span><h4>Project ideas</h4></div>
+          <ul class="clean">
+            <li>A movie/book tracker backed by a public API with search and favourites.</li>
+            <li>A weather dashboard with saved locations and forecasts.</li>
+            <li>An expense or habit tracker with charts and filters.</li>
+            <li>A recipe finder that filters by ingredients you have.</li>
+            <li>A small e-commerce storefront with a cart and checkout flow.</li>
+            <li>A personal portfolio site that showcases the six weekly projects.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:1.1rem;">
+        <span class="ic">🗓️</span>
+        <div><h4>Pacing the capstone</h4><p>Start sketching ideas during Week 5 and reserve the back half of Week 6 to build it. If you need more time, take an extra week here rather than rushing — a finished, polished capstone is worth far more than an ambitious unfinished one.</p></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="assessment">
+      <p class="eyebrow">Measuring progress</p>
+      <h2>Assessment &amp; grading</h2>
+      <p class="sub">This course is mastery- and project-based, not exam-based. You "pass" a week by shipping its project and being able to explain your choices. Use the rubric below to grade your own work honestly before moving on.</p>
+
+      <div class="grid-3" style="margin-bottom:1.3rem;">
+        <div class="card"><div class="block-h"><span class="bh-ic">40%</span><h4>Weekly projects</h4></div><p style="color:var(--ink-soft); margin:0; font-size:.94rem;">Six shipped projects, each meeting its ship criteria and pushed to GitHub.</p></div>
+        <div class="card"><div class="block-h"><span class="bh-ic">35%</span><h4>Capstone</h4></div><p style="color:var(--ink-soft); margin:0; font-size:.94rem;">One polished, deployed, tested application that meets all requirements.</p></div>
+        <div class="card"><div class="block-h"><span class="bh-ic">25%</span><h4>Fundamentals</h4></div><p style="color:var(--ink-soft); margin:0; font-size:.94rem;">Exercises done and self-checks you can answer without looking them up.</p></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Criterion</th><th>Developing</th><th>Proficient</th><th>Excellent</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="crit">Structure &amp; semantics</span></td><td>Works, but leans on generic <span class="inline-code">&lt;div&gt;</span>s.</td><td>Mostly semantic, valid HTML.</td><td>Fully semantic, valid and accessible by default.</td></tr>
+            <tr><td><span class="crit">Styling &amp; responsiveness</span></td><td>Styled, but breaks on some screens.</td><td>Responsive with Flexbox/Grid; no overflow.</td><td>Polished, consistent, mobile-first with thoughtful detail.</td></tr>
+            <tr><td><span class="crit">JavaScript &amp; React</span></td><td>Works with help; some copy-paste.</td><td>Solid components, state and data flow.</td><td>Clean, reusable architecture explained confidently.</td></tr>
+            <tr><td><span class="crit">Code quality &amp; TypeScript</span></td><td>Few types; inconsistent style.</td><td>Typed sensibly; linted and formatted.</td><td>Strongly typed, readable, well-organised.</td></tr>
+            <tr><td><span class="crit">Testing &amp; accessibility</span></td><td>Little of either.</td><td>Key flows tested; keyboard-usable.</td><td>Meaningful tests; Lighthouse a11y 95+.</td></tr>
+            <tr><td><span class="crit">Workflow &amp; deployment</span></td><td>Occasional large commits; local only.</td><td>Clear history; deployed live.</td><td>Clean history, README, and green CI/CD.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:1.1rem;">
+        <span class="ic">🎯</span>
+        <div><h4>The real test</h4><p>Can you rebuild a small version of each week's project from a blank folder, without notes, and explain every line? If yes, you've mastered it. That ability — not a score — is what gets you hired.</p></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="resources">
+      <p class="eyebrow">Keep these open</p>
+      <h2>Resource library</h2>
+      <p class="sub">Bookmark these. The documentation ones are references you'll return to for years; the practice and community links keep you learning after the course ends.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">📚</span><h4>References</h4></div>
+          <div class="res-list">
+            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">MDN Web Docs</span></a>
+            <a href="https://web.dev/learn" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">web.dev — Learn</span></a>
+            <a href="https://react.dev/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">React docs</span></a>
+            <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">TypeScript docs</span></a>
+            <a href="https://caniuse.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Can I use — browser support</span></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">🎮</span><h4>Practice</h4></div>
+          <div class="res-list">
+            <a href="https://www.frontendmentor.io/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Frontend Mentor — real briefs</span></a>
+            <a href="https://javascript.info/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">javascript.info</span></a>
+            <a href="https://flexboxfroggy.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Flexbox Froggy</span></a>
+            <a href="https://cssgridgarden.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Grid Garden</span></a>
+            <a href="https://roadmap.sh/frontend" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">roadmap.sh — Frontend</span></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="block-h"><span class="bh-ic">🧰</span><h4>Tools</h4></div>
+          <div class="res-list">
+            <a href="https://code.visualstudio.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">VS Code</span></a>
+            <a href="https://vitejs.dev/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Vite</span></a>
+            <a href="https://prettier.io/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Prettier</span></a>
+            <a href="https://eslint.org/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">ESLint</span></a>
+            <a href="https://www.netlify.com/" target="_blank" rel="noopener"><span class="r-ic">↗</span><span class="r-t">Netlify — free deploys</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="callout amber" style="margin-top:1.1rem;">
+        <span class="ic">🧭</span>
+        <div><h4>What to learn next</h4><p>After this course, deepen React with a data library (TanStack Query), try a meta-framework (Next.js), learn a component/styling system, and study data structures for interviews. But first: finish, polish and ship the capstone.</p></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="glossary">
+      <p class="eyebrow">Speak the language</p>
+      <h2>Glossary</h2>
+      <p class="sub">The words you'll hear constantly. Skim now; they'll click as you build.</p>
+      <dl class="glossary">
+        <div class="term"><dt>DOM</dt><dd>The Document Object Model — the browser's live, in-memory tree of a page that JavaScript reads and changes.</dd></div>
+        <div class="term"><dt>Semantic HTML</dt><dd>Using elements that describe the meaning of content (<span class="inline-code">nav</span>, <span class="inline-code">article</span>) rather than generic ones.</dd></div>
+        <div class="term"><dt>Responsive design</dt><dd>Building layouts that adapt gracefully to any screen size, usually mobile-first.</dd></div>
+        <div class="term"><dt>API</dt><dd>An Application Programming Interface — here, a URL your app requests to get or send data, usually as JSON.</dd></div>
+        <div class="term"><dt>Component</dt><dd>A reusable, self-contained piece of UI — the building block of a React app.</dd></div>
+        <div class="term"><dt>State</dt><dd>Data that changes over time and, when it changes, updates what the user sees.</dd></div>
+        <div class="term"><dt>Props</dt><dd>Read-only inputs passed into a component from its parent.</dd></div>
+        <div class="term"><dt>Type safety</dt><dd>Using TypeScript so the editor and compiler catch mismatched data before you run the code.</dd></div>
+        <div class="term"><dt>Bundler</dt><dd>A tool (like Vite) that combines and optimises your files into what the browser loads.</dd></div>
+        <div class="term"><dt>CI/CD</dt><dd>Continuous Integration / Delivery — automation that tests and deploys your code on every change.</dd></div>
+        <div class="term"><dt>Accessibility (a11y)</dt><dd>Designing so everyone, including people using assistive technology, can use your site.</dd></div>
+        <div class="term"><dt>Repository</dt><dd>A project tracked by Git, usually hosted on GitHub, holding your code and its full history.</dd></div>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>Frontend Web Development — 6-Week Intensive · <span class="mono">Syllabus &amp; study guide</span></div>
+    <div class="mono">Prepared for Prajwal Karki · v1.0</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = "fewd-progress-v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e){ saved = {}; }
+
+  function persist(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch(e){}
+  }
+
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.check input[type=checkbox]'));
+
+  function recalc(){
+    var total = checks.length, done = 0;
+    checks.forEach(function(c){ if(c.checked) done++; });
+    var pct = total ? Math.round(done/total*100) : 0;
+    var bar = document.getElementById('progressBar');
+    var num = document.getElementById('progressNum');
+    if(bar) bar.style.width = pct + '%';
+    if(num) num.textContent = pct + '%';
+
+    // per-week spine + node state
+    document.querySelectorAll('.week').forEach(function(week){
+      var wc = week.querySelectorAll('.check input[type=checkbox]');
+      if(!wc.length) return;
+      var d = 0;
+      wc.forEach(function(c){ if(c.checked) d++; });
+      var wpct = Math.round(d/wc.length*100);
+      var fill = week.querySelector('.week-spine-fill');
+      if(fill) fill.style.height = wpct + '%';
+      week.classList.toggle('done', d === wc.length);
+    });
+  }
+
+  checks.forEach(function(c){
+    if(c.id && saved[c.id]) c.checked = true;
+    c.addEventListener('change', function(){
+      if(c.id){ if(c.checked) saved[c.id] = 1; else delete saved[c.id]; }
+      persist();
+      recalc();
+    });
+  });
+  recalc();
+
+  // active TOC highlight
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  tocLinks.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    map[id] = a;
+  });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id], main .week[id]'));
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          tocLinks.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[en.target.id];
+          if(a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ spy.observe(s); });
+
+    // scroll reveal
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+    reveals.forEach(function(r){ revObs.observe(r); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(r){ r.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

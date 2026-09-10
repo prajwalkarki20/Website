@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidKey — Keyboard Game For Kids</title>
+    <!-- Kid-friendly font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (utility classes used for layout) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Separate game style file -->
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+    <!-- Playful floating background blobs -->
+    <div class="bg-blob blob-a"></div>
+    <div class="bg-blob blob-b"></div>
+    <div class="bg-blob blob-c"></div>
+
+    <main class="shell">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <span class="brand">&#127912; KidKey</span>
+            <div class="pills">
+                <span class="pill">&#11088; Score: <span id="score">0</span></span>
+                <span class="pill">&#128293; Streak: <span id="streak">0</span></span>
+                <span class="pill clickable" id="soundToggle" role="button" tabindex="0" title="Turn sound on/off">&#128266; Sound</span>
+            </div>
+            <a class="back-link" href="./index.html">&#8592; Home</a>
+        </header>
+
+        <!-- Mode selection -->
+        <nav class="modes">
+            <button type="button" id="mode-learn" class="mode-btn active">&#128214; Learn</button>
+            <button type="button" id="mode-challenge" class="mode-btn">&#127942; Challenge</button>
+        </nav>
+
+        <!-- Center stage: shows the target / word -->
+        <section class="stage" id="stage">
+            <div class="stage-title" id="stage-title">Press any key to explore!</div>
+            <div class="target-row">
+                <div class="target-letter" id="target-letter">&#9999;&#65039;</div>
+                <div class="target-emoji" id="target-emoji">&#128075;</div>
+            </div>
+            <div class="target-word" id="target-word">Hello! Let's play.</div>
+            <div class="feedback" id="feedback"></div>
+            <div class="float-star" id="floatStar" style="display:none;">&#127881;</div>
+        </section>
+
+        <!-- Progress bar (challenge mode) -->
+        <div class="progress-track" id="progressWrap">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- The on-screen keyboard (built by JavaScript) -->
+        <section class="keyboard" id="keyboard" aria-label="On screen keyboard"></section>
+
+    </main>
+
+    <!-- Win / restart banner -->
+    <div class="banner" id="banner">
+        <div class="banner-card">
+            <h2 id="bannerTitle">&#127942; You Win!</h2>
+            <p id="bannerText">Great job!</p>
+            <button class="big-btn" id="bannerBtn">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================
+   KidKey — game logic (vanilla JavaScript)
+   Two modes:
+     - Learn:     press any key -> it lights up, shows the
+                  letter's word + emoji (educational free play)
+     - Challenge: a target letter appears, press the matching
+                  key to score.  Try to finish all rounds!
+   ========================================================== */
+
+/* ---------- Letter words & emojis (A-Z + space) ---------- */
+const WORDS = {
+    a: ['Apple', '\uD83C\uDF4E'], b: ['Ball', '\u26BD'], c: ['Cat', '\uD83D\uDC31'],
+    d: ['Dog', '\uD83D\uDC36'], e: ['Egg', '\uD83E\uDD5A'], f: ['Fish', '\uD83D\uDC1F'],
+    g: ['Grape', '\uD83C\uDF47'], h: ['Hat', '\uD83C\uDFA9'], i: ['Ice cream', '\uD83C\uDF66'],
+    j: ['Jar', '\uD83E\uDE79'],   k: ['Kite', '\uD83E\uDE81'], l: ['Lion', '\uD83E\uDD81'],
+    m: ['Moon', '\uD83C\uDF19'], n: ['Nest', '\uD83E\uDEAA'], o: ['Orange', '\uD83C\uDF4A'],
+    p: ['Panda', '\uD83D\uDC3C'], q: ['Queen', '\uD83D\uDC51'], r: ['Rabbit', '\uD83D\uDC30'],
+    s: ['Sun', '\u2600\uFE0F'],    t: ['Tree', '\uD83C\uDF33'], u: ['Umbrella', '\u2614'],
+    v: ['Violin', '\uD83C\uDFBB'], w: ['Whale', '\uD83D\uDC33'], x: ['Xylophone', '\uD83C\uDFB6'],
+    y: ['Yo-yo', '\uD83E\uDE80'],  z: ['Zebra', '\uD83E\uDD93'], ' ': ['Space', '\uD83D\uDE80']
+};
+
+/* Encouraging messages as streaks grow */
+const NICE = ['Nice!', 'Great!', 'Awesome!', 'You rock!', 'Super!', 'Amazing!', 'You\u2019re a star!'];
+const MISSES = ['Oops!', 'Not that one!', 'Try again!', 'Careful!', 'Almost!'];
+
+/* ---------- State ---------- */
+let mode = 'learn';            // 'learn' or 'challenge'
+const TOTAL_ROUNDS = 10;       // letters to find in challenge mode
+let round = 0;                 // completed rounds
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let target = null;             // current target letter (lowercase) in challenge
+let busy = false;              // short lock so fast repeat doesn't double-score
+
+/* ---------- DOM references ---------- */
+const $ = (id) => document.getElementById(id);
+const el = {
+    keyboard: $('keyboard'),
+    score: $('score'), streak: $('streak'),
+    targetLetter: $('target-letter'), targetEmoji: $('target-emoji'),
+    targetWord: $('target-word'), stageTitle: $('stage-title'),
+    feedback: $('feedback'), floatStar: $('floatStar'),
+    progressWrap: $('progressWrap'), progressFill: $('progressFill'),
+    banner: $('banner'), bannerTitle: $('bannerTitle'),
+    bannerText: $('bannerText'), bannerBtn: $('bannerBtn'),
+    modeLearn: $('mode-learn'), modeChallenge: $('mode-challenge')
+};
+
+/* ---------- Build the on-screen keyboard ---------- */
+const ROWS = {
+    num:     ['1','2','3','4','5','6','7','8','9','0'],
+    top:     ['q','w','e','r','t','y','u','i','o','p'],
+    home:    ['a','s','d','f','g','h','j','k','l'],
+    bottom:  ['z','x','c','v','b','n','m'],
+    space:   [' ']
+};
+const PAD = { num: 0, top: 0, home: 1, bottom: 2, space: 5 };
+const keyMap = {}; // lowercased letter -> button element
+
+function buildKeyboard() {
+    Object.keys(ROWS).forEach(function (rowName) {
+        const row = document.createElement('div');
+        row.className = 'kb-row';
+
+        // Left padding spacers so short rows sit centered
+        for (let i = 0; i < PAD[rowName]; i++) {
+            row.appendChild(makeSpacer(PAD[rowName]));
+        }
+
+        ROWS[rowName].forEach(function (letter) {
+            if (letter === ' ') {
+                const sp = makeKey(' ', 'space');
+                row.appendChild(sp);
+            } else {
+                row.appendChild(makeKey(letter));
+            }
+        });
+
+        for (let i = 0; i < PAD[rowName]; i++) {
+            row.appendChild(makeSpacer(PAD[rowName]));
+        }
+
+        el.keyboard.appendChild(row);
+    });
+}
+
+/* A pressable key button */
+function makeKey(letter) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'key' + (letter === ' ' ? ' space' : '');
+    b.dataset.letter = letter;
+    b.textContent = letter === ' ' ? 'Space' : letter.toUpperCase();
+    b.setAttribute('aria-label', 'Key ' + (letter === ' ' ? 'Space' : letter.toUpperCase()));
+    b.addEventListener('click', function () { pressKey(letter, true); });
+    keyMap[letter] = b;
+    return b;
+}
+
+/* An invisible balance spacer (not pressable) */
+function makeSpacer(total) {
+    const s = document.createElement('span');
+    s.className = 'key key-spacer';
+    s.style.flex = (total ? 1 / total : 1) + ' 1 0';
+    s.textContent = '\u00B7';
+    return s;
+}
+/* ---------- Simple sounds (via Web Audio; safe fallback) ---------- */
+let audioCtx = null;
+function tone(freq, dur, when, type) {
+    try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.value = freq;
+        const now = audioCtx.currentTime + (when || 0);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + dur + 0.05);
+    } catch (e) { /* ignore audio errors */ }
+}
+let muted = false;
+
+/* Per-key musical "alphabet tones": each letter/digit plays its own
+   pleasant note (a bright C-majorish scale across about two octaves),
+   with a soft octave harmony layered on top for a fuller sound. */
+function keyFrequency(letter) {
+    const scale = [
+        261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88,
+        523.25, 587.33, 659.25, 698.46, 783.99, 880.00
+    ];
+    if (/[a-z]/.test(letter)) return scale[(letter.charCodeAt(0) - 97) % scale.length];
+    if (/[0-9]/.test(letter)) return scale[+letter % scale.length];
+    return 520; // space bar
+}
+function playKeySound(letter) {
+    if (muted) return;
+    tone(keyFrequency(letter), 0.16, 0, 'triangle');
+    tone(keyFrequency(letter) * 2, 0.12, 0.01, 'sine'); // bright octave layer
+    speakPhonetic(letter);
+}
+const SOUND_GOOD = function () { if (muted) return; tone(660,0.15,0); tone(880,0.18,0.12); };
+const SOUND_BAD  = function () { if (muted) return; tone(180,0.25,0,'sawtooth'); };
+const SOUND_WIN  = function () { if (muted) return; tone(660,0.15,0); tone(880,0.18,0.15); tone(1046,0.25,0.3); };
+
+/* ---------- Letter/number pronunciation (browser speech synthesis) ----------
+   Each A-Z key speaks "<letter> for <word>": A says "A for Apple",
+   B says "B for Ball", ... Z says "Z for Zebra".
+   Each number key speaks a quantity: pressing 2 says "2 items".
+   Space says "Space". */
+const PHONETIC = {
+    a:'A',   b:'B',   c:'C',   d:'D',   e:'E',   f:'F',
+    g:'G',   h:'H',   i:'I',   j:'J',   k:'K',   l:'L',
+    m:'M',   n:'N',   o:'O',   p:'P',   q:'Q',   r:'R',
+    s:'S',   t:'T',   u:'U',   v:'V',   w:'W',   x:'X',
+    y:'Y',   z:'Z',
+    ' ':'Space'
+};
+
+/* Number keys speak just their number name (One, Two, Three...),
+   and the screen shows the matching count of smileys. */
+const NUMBER_WORDS = { 0:'Zero', 1:'One', 2:'Two', 3:'Three', 4:'Four', 5:'Five', 6:'Six', 7:'Seven', 8:'Eight', 9:'Nine' };
+
+function speakPhonetic(letter) {
+    if (muted) return;
+    if (!('speechSynthesis' in window)) return; // unsupported browser -> skip safely
+
+    // Compose the string to speak
+    let text;
+    if (/[a-z]/.test(letter) && WORDS[letter]) {
+        // Letter -> "X for Word"
+        text = PHONETIC[letter] + ' for ' + WORDS[letter][0];
+    } else if (/[0-9]/.test(letter) && NUMBER_WORDS[letter]) {
+        // Number -> just the number word, e.g. pressing 3 says "Three"
+        text = NUMBER_WORDS[letter];
+    } else if (letter === ' ') {
+        text = PHONETIC[letter]; // "Space"
+    } else {
+        return;
+    }
+
+    // Cancel any still-running speech so fast key presses stay responsive
+    if (speechSynthesis.speaking || speechSynthesis.pending) {
+        speechSynthesis.cancel();
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 0.8;       // clear and not too fast
+    utter.pitch = 1.0;
+    utter.volume = 1;
+    speechSynthesis.speak(utter);
+}
+
+/* ---------- Visual helpers ---------- */
+function flashLetter(text) {
+    const f = el.floatStar;
+    f.textContent = text === 'correct' ? '\u2B50' : text;
+    f.style.display = 'block';
+    setTimeout(function () { f.style.display = 'none'; }, 1000);
+}
+
+function clearKeyClasses() {
+    Object.keys(keyMap).forEach(function (k) {
+        keyMap[k].classList.remove('pressed', 'match', 'wrong');
+    });
+}
+
+function showFeedback(text, kind) {
+    el.feedback.textContent = text;
+    el.feedback.className = 'feedback' + (kind ? ' ' + kind : '');
+}
+
+/* ---------- Pressing a key (click OR physical keyboard) ---------- */
+function pressKey(letter, flashMatch) {
+    const b = keyMap[letter];
+    if (!b) return;
+
+    b.classList.remove('pressed', 'match', 'wrong');
+    playKeySound(letter);
+
+    if (mode === 'learn') {
+        // Light the key AND reveal its word (educational)
+        b.classList.add('pressed');
+        setTimeout(function () { b.classList.remove('pressed'); }, 350);
+        revealWord(letter, true);
+        return;
+    }
+
+    // ---- Challenge mode ----
+    if (busy || target === null) return;
+
+    if (letter === target) {
+        score++;
+        round++;
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+        b.classList.add('match');
+        SOUND_GOOD();
+        flashLetter('correct');
+        const msg = NICE[(streak - 1) % NICE.length];
+        showFeedback(streak >= 3 ? 'Wow! ' + streak + ' in a row!' : msg, 'good');
+        updateHud();
+
+        if (round >= TOTAL_ROUNDS) {
+            SOUND_WIN();
+            celebrate();
+            showBanner('You Win!', 'You found all ' + TOTAL_ROUNDS + ' letters with ' + score + ' points and a best streak of ' + bestStreak + '!');
+            return;
+        }
+        busy = true;
+        setTimeout(function () {
+            busy = false;
+            b.classList.remove('match');
+            nextTarget();
+        }, 450);
+    } else {
+        // Wrong key: shake it red, show its word, streak resets
+        b.classList.add('wrong');
+        SOUND_BAD();
+        streak = 0;
+        showFeedback(MISSES[Math.floor(Math.random() * MISSES.length)], 'bad');
+        revealWord(letter, false);
+        updateHud();
+        setTimeout(function () { b.classList.remove('wrong'); }, 450);
+    }
+}
+/* Reveal the word + emoji for a letter on the stage */
+function revealWord(letter, isLearn) {
+    // Number key -> show that many smileys, max 3 per line
+    if (/[0-9]/.test(letter)) {
+        const n = Number(letter);
+        const smiley = '\uD83D\uDE42';
+        const chunks = [];
+        for (let i = 0; i < n; i += 3) {
+            chunks.push('<span>' + smiley.repeat(Math.min(3, n - i)) + '</span>');
+        }
+        el.targetLetter.textContent = letter;
+        // Use HTML apart: 3 smileys on each line
+        el.targetEmoji.innerHTML = chunks.join('<br>');
+        el.targetEmoji.style.lineHeight = '1.1';
+        el.targetWord.textContent = n === 1 ? '1 Smiley' : n + ' Smileys';
+        if (isLearn) el.stageTitle.textContent = 'Nice! Press another key!';
+        return;
+    }
+
+    const info = WORDS[letter] || ['', '\uD83C\uDF89'];
+    el.targetLetter.textContent = letter === ' ' ? 'SPACE' : letter.toUpperCase();
+    el.targetEmoji.textContent = info[1];
+    el.targetWord.textContent = info[0];
+    if (isLearn) {
+        el.stageTitle.textContent = 'Nice! Press another key!';
+    }
+}
+
+/* Pick the next challenge target */
+function nextTarget() {
+    const letters = Object.keys(WORDS).filter(function (l) { return l !== ' '; });
+    let chosen;
+    do { chosen = letters[Math.floor(Math.random() * letters.length)]; } while (chosen === target);
+    target = chosen;
+    revealWord(chosen, false);
+    el.stageTitle.textContent = 'Find:';
+    showFeedback('', '');
+}
+
+function updateHud() {
+    el.score.textContent = score;
+    el.streak.textContent = streak;
+    el.progressFill.style.width = (round / TOTAL_ROUNDS) * 100 + '%';
+}
+
+/* ---------- Celebrations ---------- */
+function makeConfetti() {
+    const emojis = ['\uD83C\uDF89', '\u2B50', '\uD83C\uDF81', '\uD83D\uDD2F', '\uD83C\uDF40'];
+    for (let i = 0; i < 40; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.animationDuration = (1.8 + Math.random() * 2) + 's';
+        c.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(c);
+        setTimeout(function () { c.remove(); }, 4800);
+    }
+}
+function celebrate() { makeConfetti(); }
+
+/* ---------- Banner ---------- */
+function showBanner(title, text) {
+    el.bannerTitle.textContent = title;
+    el.bannerText.textContent = text;
+    el.banner.classList.add('show');
+}
+function hideBanner() { el.banner.classList.remove('show'); }
+
+/* ---------- Mode switching ---------- */
+function setMode(m) {
+    mode = m;
+    el.modeLearn.classList.toggle('active', m === 'learn');
+    el.modeChallenge.classList.toggle('active', m === 'challenge');
+    clearKeyClasses();
+
+    if (m === 'learn') {
+        el.progressWrap.style.display = 'none';
+        el.stageTitle.textContent = 'Press any key to explore!';
+        el.targetLetter.textContent = '\u270F\uFE0F';
+        el.targetEmoji.textContent = '\uD83D\uDC4B';
+        el.targetWord.textContent = 'Hello! Let\u2019s play.';
+        showFeedback('');
+        hideBanner();
+    } else {
+        el.progressWrap.style.display = '';
+        startChallenge();
+    }
+}
+
+function startChallenge() {
+    round = 0; score = 0; streak = 0; bestStreak = 0; target = null;
+    clearKeyClasses();
+    updateHud();
+    hideBanner();
+    nextTarget();
+}
+
+/* ---------- Wire up mode buttons ---------- */
+el.modeLearn.addEventListener('click', function () { setMode('learn'); });
+el.modeChallenge.addEventListener('click', function () { setMode('challenge'); });
+
+/* ---------- Physical keyboard input ----------
+   Pressing a real key lights up the matching on-screen key.
+   event.key is e.g. 'q' or 'Q' or ' ' — we lower-case it. */
+document.addEventListener('keydown', function (event) {
+    const key = event.key;
+    if (key === 'Escape') { setMode('learn'); return; }
+    if (key === 'Enter' && !el.banner.classList.contains('show')) { return; }
+
+    let letter = null;
+    if (/[a-z]/i.test(key)) { letter = key.toLowerCase(); }
+    else if (key === ' ') { letter = ' '; }
+    else if (/[0-9]/.test(key)) { letter = key; } // numbers are informational in learn mode
+
+    if (letter !== null && keyMap[letter]) {
+        event.preventDefault();
+        pressKey(letter, true);
+    }
+});
+
+/* ---------- Init ---------- */
+buildKeyboard();
+
+/* The banner "Play Again" also works via Enter (keyboard-friendly) */
+el.bannerBtn.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') { hideBanner(); startChallenge(); }
+});
+
+/* FIX: The Play Again button must work on mouse / touch click too. */
+el.bannerBtn.addEventListener('click', function () {
+    hideBanner();
+    startChallenge();
+});
+
+/* Sound on/off toggle */
+const soundToggle = $('soundToggle');
+function toggleSound() {
+    muted = !muted;
+    soundToggle.innerHTML = muted ? '&#128263; Muted' : '&#128266; Sound';
+    soundToggle.classList.toggle('muted', muted);
+    soundToggle.setAttribute('aria-pressed', String(!muted));
+    if (!muted) SOUND_GOOD(); // audible feedback that sound is back on
+}
+soundToggle.addEventListener('click', toggleSound);
+
+setMode('learn');
+    </script>
+</body>
+</html>

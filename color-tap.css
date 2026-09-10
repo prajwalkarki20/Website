@@ -1,0 +1,73 @@
+/* Game 2 — Color Tap */
+body { font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif; }
+
+/* Big round option buttons */
+.opt-btn {
+    height: 120px;
+    border-radius: 2rem;
+    border: 6px solid #ffffff;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.opt-btn:hover { transform: scale(1.06); }
+.opt-btn:active { transform: scale(0.92); }
+
+/* Wrong pick shakes gently */
+.opt-btn.wrong { animation: shake 0.4s ease; box-shadow: 0 0 0 6px rgba(255,255,255,0.9); }
+
+/* Correct pick pops */
+.opt-btn.correct { animation: pop 0.5s ease; }
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+/* Flashing correct big message */
+.flash-good { animation: pop 0.5s ease; }
+
+/* End-of-game popup */
+.end-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.3s ease;
+}
+.end-popup.hidden { display: none; }
+.end-card {
+    background: #ffffff;
+    color: #9d174d;
+    border-radius: 2.5rem;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    max-width: 90vw;
+    animation: popIn 0.5s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn {
+    0% { transform: scale(0.4); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Low-time pulse */
+#timer-pill.low { animation: pulse 1s infinite; }
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}

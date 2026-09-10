@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch the Stars! ⭐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="catch-the-stars.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900 text-white font-[Fredoka] p-4">
+
+    <header class="max-w-5xl mx-auto flex items-center justify-between mb-4">
+        <a href="games.html" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full font-bold transition">&larr; Games</a>
+        <div class="flex items-center gap-3">
+            <div class="bg-white/15 text-2xl font-extrabold px-5 py-2 rounded-full">⭐ <span id="score">0</span></div>
+            <div id="lives" class="text-2xl">❤️❤️❤️</div>
+        </div>
+    </header>
+
+    <p class="max-w-5xl mx-auto text-center text-lg text-white/80 mb-4">Move with your mouse, finger, or arrow keys to catch stars! ⭐ Don't miss.</p>
+
+    <main id="arena" class="relative max-w-5xl mx-auto h-[65vh] rounded-3xl border-4 border-white/20 overflow-hidden bg-indigo-950/40">
+        <div id="net" class="net">🧺</div>
+        <div id="overlay" class="overlay hidden">
+            <div class="bg-white/20 rounded-3xl p-8 text-center border-2 border-white/40">
+                <div class="text-6xl">🎉</div>
+                <h2 class="text-3xl font-extrabold mt-2">Great catching!</h2>
+                <p class="text-xl mt-1">You caught <span id="finalScore">0</span> stars!</p>
+                <button id="playAgain" class="bg-white text-indigo-800 font-extrabold text-xl px-8 py-3 rounded-full mt-5 hover:scale-105 transition shadow-lg">Play Again</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="catch-the-stars.js"></script>
+</body>
+</html>
